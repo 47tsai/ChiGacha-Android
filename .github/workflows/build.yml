@@ -1,4 +1,4 @@
-name: Build Android APKs
+name: Build ChiGacha Android APKs
 
 on:
   push:
@@ -102,16 +102,16 @@ jobs:
             if [[ ! -f "unsigned-apks/$name" ]]; then
               cp -- "$apk" "unsigned-apks/$name"
             fi
-          done < <(find build/app/outputs -type f -name 'ascent_*.apk' -print0 | sort -z)
-          if ! compgen -G 'unsigned-apks/ascent_*.apk' > /dev/null; then
-            echo '::error::No ascent_*.apk files found under build/app/outputs.'
+          done < <(find build/app/outputs -type f -name 'chigacha_*.apk' -print0 | sort -z)
+          if ! compgen -G 'unsigned-apks/chigacha_*.apk' > /dev/null; then
+            echo '::error::No chigacha_*.apk files found under build/app/outputs.'
             exit 1
           fi
 
       - name: Upload unsigned APKs
         uses: actions/upload-artifact@v4
         with:
-          name: ascent-unsigned-apks
-          path: unsigned-apks/ascent_*.apk
+          name: chigacha-android
+          path: unsigned-apks/chigacha_*.apk
           if-no-files-found: error
           retention-days: 14
