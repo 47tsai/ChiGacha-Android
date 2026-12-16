@@ -1,4 +1,4 @@
-import 'package:ascent/utils/developer_options.dart';
+import 'package:chigacha_android/utils/developer_options.dart';
 import 'package:get/get.dart';
 
 class PairLogic extends GetxController {

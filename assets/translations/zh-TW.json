@@ -1,0 +1,108 @@
+{
+  "connect": {
+    "guide": {
+      "connect": "開始抓連結！",
+      "in_progress": "請開啟遊戲，等待中…",
+      "prepare_guide": "開始後請直接開啟遊戲並打開抽卡紀錄頁\n抓到連結後會自動匯入 ChiGacha",
+      "reset": "重置狀態",
+      "root_connect": "開始 Root 抓連結！",
+      "shizuku_connect": "開始 Shizuku 抓連結！"
+    },
+    "link_action": {
+      "copied": "已複製",
+      "copy_button": "複製",
+      "title": "抽卡連結"
+    },
+    "notification_description": {
+      "connecting": "連線無線偵錯中，請點按鈕輸入無線偵錯連接埠",
+      "fail": "失敗，請檢查連接埠\n",
+      "repair": "憑證失效，請重新配對",
+      "success": "抓取成功，請返回 ChiGacha",
+      "waiting": "等待連結中"
+    },
+    "notification_reply_button": "點此輸入資料",
+    "notification_title": "ChiGacha 抓連結"
+  },
+  "error": {
+    "copied": "已複製",
+    "copy": "複製",
+    "title": "發生錯誤"
+  },
+  "home": {
+    "connect": {
+      "connected": "已連線",
+      "name": "抓連結",
+      "status": "無線偵錯連線狀態：",
+      "wait_connect": "等待連線"
+    },
+    "developer_option": {
+      "disabled": "未啟用",
+      "enabled": "已啟用",
+      "status": "開發者選項狀態：",
+      "unknown": "未知",
+      "unknown_hint": "Android 17+ 隱藏了該狀態，請確認已在系統設定中開啟開發者選項"
+    },
+    "pairing": {
+      "name": "配對",
+      "paired": "已配對",
+      "status": "無線偵錯配對狀態：",
+      "wait_pairing": "未配對"
+    },
+    "root": {
+      "direct_connect": "你可以直接點抓連結",
+      "enabled": "Root 已開啟！",
+      "name": "取得連結"
+    },
+    "shizuku": {
+      "direct_connect": "你可以直接點抓連結",
+      "enabled": "Shizuku 已開啟！",
+      "name": "取得連結"
+    }
+  },
+  "info": {
+    "credit": "抓連結核心 fork 自 4o3F 的 Ascent（AGPL-3.0），已移除其 Mixpanel 分析。",
+    "description": "抽卡紀錄查看與連結抓取。紀錄頁是 ChiGacha 網站，抓到崩鐵／鳴潮連結後會自動匯入並同步。"
+  },
+  "navigation": {
+    "connect": "抓連結",
+    "info": "資訊",
+    "pair": "配對",
+    "records": "紀錄"
+  },
+  "pair": {
+    "guide": {
+      "pair": "開始配對",
+      "prepare_guide": "接下來的無線偵錯配對過程請跟隨通知欄中的提示進行",
+      "reset": "重置配對狀態"
+    },
+    "notification_description": {
+      "error_init": "前景服務啟動失敗",
+      "guide_code": "請透過下面的按鈕輸入無線偵錯配對碼",
+      "guide_port": "開啟無線偵錯並點「使用配對碼配對裝置」\n透過下面的按鈕輸入無線偵錯配對連接埠",
+      "pair_code": "配對碼：",
+      "pair_fail": "配對失敗，請確認配對碼",
+      "pair_port": "連接埠：",
+      "pair_success": "配對成功，請返回 ChiGacha"
+    },
+    "notification_reply_button": "點此輸入資料",
+    "notification_title": "ChiGacha 配對"
+  },
+  "root_connect": {
+    "notification_description": {
+      "success": "抓取成功，請返回 ChiGacha",
+      "waiting": "等待連結中"
+    },
+    "notification_title": "ChiGacha Root 抓連結"
+  },
+  "settings": {
+    "disable_auto_detect_port": "關閉連接埠自動偵測"
+  },
+  "shizuku_connect": {
+    "notification_description": {
+      "success": "抓取成功，請返回 ChiGacha",
+      "waiting": "等待連結中"
+    },
+    "notification_title": "ChiGacha Shizuku 抓連結"
+  },
+  "title": "ChiGacha"
+}

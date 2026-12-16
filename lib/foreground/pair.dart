@@ -1,9 +1,9 @@
 import 'dart:io';
 
-import 'package:ascent/native/api/api.dart' as api;
-import 'package:ascent/global_state.dart';
-import 'package:ascent/native/frb_generated.dart';
-import 'package:ascent/components/widgets.dart';
+import 'package:chigacha_android/native/api/api.dart' as api;
+import 'package:chigacha_android/global_state.dart';
+import 'package:chigacha_android/native/frb_generated.dart';
+import 'package:chigacha_android/components/widgets.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -187,8 +187,6 @@ class PairForegroundTask {
       if (data == "pair_complete") {
         WidgetsBinding.instance.addPostFrameCallback((_) {
           GlobalState.hasCert.value = true;
-          GlobalState.mixpanel.track("Pair Complete");
-          GlobalState.mixpanel.flush();
           FlutterForegroundTask.stopService();
         });
       } else if (data.startsWith("error#")) {
@@ -211,8 +209,6 @@ class PairForegroundTask {
   }
 
   Future<bool> startPairForegroundTask() async {
-    GlobalState.mixpanel.track("Pair Begin");
-    GlobalState.mixpanel.flush();
     // Request permission
     await requestPermission();
     // Stop any foreground service still running
@@ -225,8 +221,8 @@ class PairForegroundTask {
     // Init foreground task
     FlutterForegroundTask.init(
       androidNotificationOptions: AndroidNotificationOptions(
-        channelId: 'ascent_foreground_service',
-        channelName: 'Ascent Foreground Service',
+        channelId: 'chigacha_foreground_service',
+        channelName: 'ChiGacha Foreground Service',
         channelImportance: NotificationChannelImportance.HIGH,
         priority: NotificationPriority.HIGH,
       ),

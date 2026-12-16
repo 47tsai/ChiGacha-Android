@@ -1,4 +1,4 @@
-import 'package:ascent/global_state.dart';
+import 'package:chigacha_android/global_state.dart';
 
 enum DeveloperOptionState {
   enabled,

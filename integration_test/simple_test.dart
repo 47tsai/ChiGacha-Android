@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ascent/main.dart';
-import 'package:ascent/src/rust/frb_generated.dart';
+import 'package:chigacha_android/main.dart';
+import 'package:chigacha_android/src/rust/frb_generated.dart';
 import 'package:integration_test/integration_test.dart';
 
 void main() {

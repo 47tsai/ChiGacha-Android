@@ -1,9 +1,9 @@
 import 'dart:io';
 
 import 'package:android_intent_plus/android_intent.dart';
-import 'package:ascent/global_state.dart';
-import 'package:ascent/components/widgets.dart';
-import 'package:ascent/utils/developer_options.dart';
+import 'package:chigacha_android/global_state.dart';
+import 'package:chigacha_android/components/widgets.dart';
+import 'package:chigacha_android/utils/developer_options.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

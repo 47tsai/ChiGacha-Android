@@ -1,9 +1,9 @@
-import 'package:ascent/foreground/connect.dart';
-import 'package:ascent/foreground/root_connect.dart';
-import 'package:ascent/foreground/shizuku_connect.dart';
-import 'package:ascent/global_state.dart';
-import 'package:ascent/components/widgets.dart';
-import 'package:ascent/utils/developer_options.dart';
+import 'package:chigacha_android/foreground/connect.dart';
+import 'package:chigacha_android/foreground/root_connect.dart';
+import 'package:chigacha_android/foreground/shizuku_connect.dart';
+import 'package:chigacha_android/global_state.dart';
+import 'package:chigacha_android/components/widgets.dart';
+import 'package:chigacha_android/utils/developer_options.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
@@ -55,6 +55,80 @@ class ConnectPage extends StatelessWidget {
             () => Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
+                // 狀態總覽（原首頁內容併入這頁）
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Text(
+                      "home.developer_option.status",
+                      style: TextStyle(fontSize: 16),
+                    ).tr(),
+                    switch (logic.developerOptionState.value) {
+                      DeveloperOptionState.enabled => const Text(
+                          "home.developer_option.enabled",
+                          style: TextStyle(
+                              color: Colors.lightGreenAccent, fontSize: 16),
+                        ).tr(),
+                      DeveloperOptionState.unknown => const Text(
+                          "home.developer_option.unknown",
+                          style: TextStyle(
+                              color: Colors.amberAccent, fontSize: 16),
+                        ).tr(),
+                      DeveloperOptionState.disabled => const Text(
+                          "home.developer_option.disabled",
+                          style:
+                              TextStyle(color: Colors.redAccent, fontSize: 16),
+                        ).tr(),
+                    },
+                  ],
+                ),
+                if (logic.developerOptionState.value ==
+                    DeveloperOptionState.unknown) ...[
+                  const SizedBox(height: 8),
+                  const Text(
+                    "home.developer_option.unknown_hint",
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: Colors.white70, fontSize: 13),
+                  ).tr(),
+                ],
+                const SizedBox(height: 12),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Text(
+                      "home.pairing.status",
+                      style: TextStyle(fontSize: 16),
+                    ).tr(),
+                    GlobalState.hasCert.value
+                        ? const Text(
+                            "home.pairing.paired",
+                            style: TextStyle(
+                                color: Colors.lightGreenAccent, fontSize: 16),
+                          ).tr()
+                        : const Text(
+                            "home.pairing.wait_pairing",
+                            style: TextStyle(
+                                color: Colors.redAccent, fontSize: 16),
+                          ).tr(),
+                  ],
+                ),
+                if (GlobalState.rootEnabled.value) ...[
+                  const SizedBox(height: 12),
+                  const Text(
+                    "home.root.enabled",
+                    style: TextStyle(
+                        fontSize: 16, color: Colors.lightGreenAccent),
+                  ).tr(),
+                ],
+                if (GlobalState.shizukuEnabled.value) ...[
+                  const SizedBox(height: 12),
+                  const Text(
+                    "home.shizuku.enabled",
+                    style: TextStyle(
+                        fontSize: 16, color: Colors.lightGreenAccent),
+                  ).tr(),
+                ],
+                const SizedBox(height: 24),
                 const Text(
                   'connect.guide.prepare_guide',
                   style: TextStyle(fontSize: 20),

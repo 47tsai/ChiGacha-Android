@@ -1,6 +1,7 @@
-import 'package:ascent/global_state.dart';
-import 'package:ascent/pages/connect/logic.dart';
-import 'package:ascent/components/widgets.dart';
+import 'package:chigacha_android/global_state.dart';
+import 'package:chigacha_android/utils/link_import.dart';
+import 'package:chigacha_android/pages/connect/logic.dart';
+import 'package:chigacha_android/components/widgets.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -94,8 +95,6 @@ class ShizukuConnectForegroundTask {
   }
 
   Future<bool> startShizukuConnectForegroundTask(ConnectLogic logic) async {
-    GlobalState.mixpanel.track("Shizuku Connect Begin");
-    GlobalState.mixpanel.flush();
     await requestPermission();
     if (await FlutterForegroundTask.isRunningService) {
       await FlutterForegroundTask.stopService();
@@ -125,23 +124,7 @@ class ShizukuConnectForegroundTask {
           if (match != null) {
             logic.link.value = match.group(0)!;
             logic.inProgress.value = false;
-            Get.dialog(ScrollableTextDialog(
-              title: tr("connect.link_action.title"),
-              contentText: logic.link.value,
-              submitText: tr("connect.link_action.copy_button"),
-              submitBgColor: Colors.greenAccent,
-              onSubmitClick: () {
-                Clipboard.setData(ClipboardData(text: logic.link.value));
-                showCenterToast(
-                  text: tr("connect.link_action.copied"),
-                  context: Get.context!,
-                );
-              },
-            ));
-            GlobalState.mixpanel.track("Connect Complete", properties: {
-              'Game': logic.link.value.contains('hkrpg') ? 'hkrpg' : 'gs',
-            });
-            GlobalState.mixpanel.flush();
+            handleCapturedLink(logic.link.value);
             FlutterForegroundTask.stopService();
           }
         }
@@ -150,8 +133,8 @@ class ShizukuConnectForegroundTask {
 
     FlutterForegroundTask.init(
       androidNotificationOptions: AndroidNotificationOptions(
-        channelId: 'ascent_foreground_service',
-        channelName: 'Ascent Foreground Service',
+        channelId: 'chigacha_foreground_service',
+        channelName: 'ChiGacha Foreground Service',
         channelImportance: NotificationChannelImportance.HIGH,
         priority: NotificationPriority.HIGH,
       ),

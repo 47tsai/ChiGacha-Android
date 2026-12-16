@@ -24,7 +24,7 @@ if (flutterVersionName == null) {
 }
 
 android {
-    namespace "cafe.f403.ascent"
+    namespace "io.qzz.chi.gacha"
     compileSdk flutter.compileSdkVersion
     ndkVersion flutter.ndkVersion
 
@@ -39,7 +39,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId "cafe.f403.ascent"
+        applicationId "io.qzz.chi.gacha"
         // You can update the following values to match your application needs.
         // For more information, see: https://docs.flutter.dev/deployment/android#reviewing-the-gradle-build-configuration.
         minSdkVersion flutter.minSdkVersion
@@ -56,9 +56,9 @@ android {
             applicationVariants.all { variant ->
                 variant.outputs.all { output ->
                     if (variant.buildType.name.equals('release')) {
-                        output.outputFileName = "ascent_${flutterVersionName}${getFilter(OutputFile.ABI) ? "_${getFilter(OutputFile.ABI)}" : ""}.apk"
+                        output.outputFileName = "chigacha_${flutterVersionName}${getFilter(OutputFile.ABI) ? "_${getFilter(OutputFile.ABI)}" : ""}.apk"
                     } else if (variant.buildType.name.equals('debug')) {
-                        outputFileName = "ascent_${flutterVersionName}${getFilter(OutputFile.ABI) ? "_${getFilter(OutputFile.ABI)}" : ""}_debug.apk"
+                        outputFileName = "chigacha_${flutterVersionName}${getFilter(OutputFile.ABI) ? "_${getFilter(OutputFile.ABI)}" : ""}_debug.apk"
                     }
                 }
             }
