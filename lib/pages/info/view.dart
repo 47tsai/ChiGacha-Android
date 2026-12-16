@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:chigacha_android/global_state.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:get/get.dart';
+import 'package:get/get.dart' hide Trans; // Trans 的 tr getter 與 easy_localization 的 tr() 衝突
 import 'package:path_provider/path_provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -36,7 +36,7 @@ class InfoPage extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            "info.description".tr(args: const []),
+            "info.description".tr(),
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 15),
           ),
@@ -53,7 +53,7 @@ class InfoPage extends StatelessWidget {
           const SizedBox(height: 20),
           // 上游授權標示（AGPL-3.0）：抓連結核心 fork 自 4o3F/Ascent
           Text(
-            "info.credit".tr(args: const []),
+            "info.credit".tr(),
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 13, color: Colors.white70),
           ),
