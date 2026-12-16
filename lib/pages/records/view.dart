@@ -1,4 +1,5 @@
 import 'package:chigacha_android/pages/records/logic.dart';
+import 'package:chigacha_android/theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -29,7 +30,12 @@ class _RecordsPageState extends State<RecordsPage> {
         }
       },
       child: Material(
-        child: WebViewWidget(controller: logic.controller),
+        color: ChiColors.canvas,
+        // 狀態列安全區：WebView 不能鑽到狀態列底下，網站標題會被切掉
+        child: SafeArea(
+          bottom: false,
+          child: WebViewWidget(controller: logic.controller),
+        ),
       ),
     );
   }

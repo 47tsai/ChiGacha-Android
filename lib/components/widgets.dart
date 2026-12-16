@@ -1,7 +1,8 @@
+import 'package:chigacha_android/theme.dart';
 import 'package:flutter/material.dart';
 
 const double _buttonHeight = 48;
-const double _buttonRadius = 6;
+const double _buttonRadius = 12;
 
 /// Full width filled button.
 class MainButton extends StatelessWidget {
@@ -20,17 +21,23 @@ class MainButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color color = bgColor ?? Theme.of(context).colorScheme.primary;
+    final Color color = bgColor ?? ChiColors.accent;
+    // 次要按鈕（sunken 底）用淺色字＋邊框，主要按鈕（accent 底）用深色字
+    final bool secondary = color == ChiColors.surfaceSunken;
     return FilledButton(
       onPressed: isEnable ? onTap : null,
       style: FilledButton.styleFrom(
         minimumSize: const Size.fromHeight(_buttonHeight),
         shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(_buttonRadius)),
+        side: secondary
+            ? const BorderSide(color: ChiColors.borderStrong)
+            : null,
         backgroundColor: color,
-        foregroundColor: Colors.white,
-        disabledBackgroundColor: color.withValues(alpha: 0.3),
-        disabledForegroundColor: Colors.white,
+        foregroundColor:
+            secondary ? ChiColors.textPrimary : ChiColors.onAccent,
+        disabledBackgroundColor: ChiColors.surfaceRaised,
+        disabledForegroundColor: ChiColors.textMuted,
         textStyle: const TextStyle(fontSize: 16),
       ),
       child: Text(title),
@@ -55,15 +62,15 @@ class GhostButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color themeColor = Theme.of(context).colorScheme.primary;
     return FilledButton(
       onPressed: onTap,
       style: FilledButton.styleFrom(
         minimumSize: const Size.fromHeight(_buttonHeight),
         shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(_buttonRadius)),
-        backgroundColor: bgColor ?? themeColor.withValues(alpha: 0.1),
-        foregroundColor: titleColor ?? themeColor,
+        backgroundColor: bgColor ?? ChiColors.surfaceSunken,
+        foregroundColor: titleColor ?? ChiColors.textPrimary,
+        side: const BorderSide(color: ChiColors.borderStrong),
         textStyle: const TextStyle(fontSize: 16),
       ),
       child: Text(title),
@@ -92,8 +99,11 @@ class ScrollableTextDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      shape:
-          RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      backgroundColor: ChiColors.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: const BorderSide(color: ChiColors.borderSubtle),
+      ),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(20, 8, 8, 20),
         child: Column(
@@ -106,11 +116,14 @@ class ScrollableTextDialog extends StatelessWidget {
                   child: Text(
                     title,
                     style: const TextStyle(
-                        fontSize: 18, fontWeight: FontWeight.w600),
+                        color: ChiColors.textPrimary,
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600),
                   ),
                 ),
                 IconButton(
-                  icon: const Icon(Icons.close),
+                  icon: const Icon(Icons.close,
+                      color: ChiColors.textSecondary),
                   onPressed: () => Navigator.of(context).pop(),
                 ),
               ],
@@ -123,7 +136,8 @@ class ScrollableTextDialog extends StatelessWidget {
                 child: SingleChildScrollView(
                   child: SelectableText(
                     contentText,
-                    style: const TextStyle(fontSize: 14),
+                    style: const TextStyle(
+                        color: ChiColors.textSecondary, fontSize: 14),
                   ),
                 ),
               ),
@@ -157,15 +171,16 @@ void showCenterToast({
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 40),
           child: Material(
-            color: Colors.black.withValues(alpha: 0.75),
-            borderRadius: BorderRadius.circular(8),
+            color: ChiColors.surfaceRaised,
+            borderRadius: BorderRadius.circular(12),
             child: Padding(
               padding:
                   const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
               child: Text(
                 text,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: Colors.white, fontSize: 14),
+                style: const TextStyle(
+                    color: ChiColors.textPrimary, fontSize: 14),
               ),
             ),
           ),

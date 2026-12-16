@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:android_intent_plus/android_intent.dart';
 import 'package:chigacha_android/global_state.dart';
+import 'package:chigacha_android/theme.dart';
 import 'package:chigacha_android/components/widgets.dart';
 import 'package:chigacha_android/utils/developer_options.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -50,6 +51,7 @@ class PairPage extends StatelessWidget {
       }
     });
     return Material(
+      color: ChiColors.canvas,
       child: Padding(
         padding: const EdgeInsets.only(left: 20, right: 20),
         child: Obx(
@@ -66,7 +68,7 @@ class PairPage extends StatelessWidget {
               ),
               MainButton(
                 title: tr('pair.guide.pair'),
-                bgColor: Colors.indigoAccent.withValues(alpha: 0.8),
+                bgColor: ChiColors.accent,
                 isEnable: (logic.developerOptionState.value.isAvailable &&
                     !GlobalState.hasCert.value),
                 onTap: () {
@@ -78,7 +80,7 @@ class PairPage extends StatelessWidget {
               ),
               MainButton(
                 title: tr('pair.guide.reset'),
-                bgColor: Colors.orangeAccent.withValues(alpha: 0.8),
+                bgColor: ChiColors.surfaceSunken,
                 isEnable: (logic.developerOptionState.value.isAvailable &&
                     GlobalState.hasCert.value),
                 onTap: () {

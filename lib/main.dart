@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:chigacha_android/global_state.dart';
 import 'package:chigacha_android/native/frb_generated.dart';
 import 'package:chigacha_android/routes.dart';
+import 'package:chigacha_android/theme.dart';
 import 'package:chigacha_android/utils/link_import.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -79,7 +80,9 @@ class ChiGachaApp extends StatelessWidget {
     initReceiveIntent();
     GlobalState.locale = context.deviceLocale.toString();
     initLogger();
+    SystemChrome.setSystemUIOverlayStyle(chiSystemUiOverlayStyle);
     return MaterialApp(
+        theme: chiTheme(),
         localizationsDelegates: context.localizationDelegates,
         supportedLocales: context.supportedLocales,
         locale: context.locale,
@@ -89,6 +92,7 @@ class ChiGachaApp extends StatelessWidget {
             Expanded(
               child: Scaffold(
                 body: GetMaterialApp(
+                  theme: chiTheme(),
                   initialRoute: Routes.defaultRoute,
                   getPages: Routes.routes,
                   defaultTransition: Transition.fade,

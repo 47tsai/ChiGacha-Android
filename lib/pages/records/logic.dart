@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:chigacha_android/theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -21,7 +22,7 @@ class RecordsLogic extends GetxController {
   RecordsLogic._() {
     controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..setBackgroundColor(Colors.transparent)
+      ..setBackgroundColor(ChiColors.canvas) // 載入時不白閃
       ..setNavigationDelegate(
         NavigationDelegate(
           onNavigationRequest: (request) async {

@@ -1,4 +1,5 @@
 import 'package:chigacha_android/global_state.dart';
+import 'package:chigacha_android/theme.dart';
 import 'package:chigacha_android/utils/link_import.dart';
 import 'package:chigacha_android/pages/connect/logic.dart';
 import 'package:chigacha_android/components/widgets.dart';
@@ -109,7 +110,7 @@ class RootConnectForegroundTask {
             title: tr("error.title"),
             contentText: errorMessage,
             submitText: tr("error.copy"),
-            submitBgColor: Colors.orangeAccent,
+            submitBgColor: ChiColors.accent,
             onSubmitClick: () {
               Clipboard.setData(ClipboardData(text: errorMessage));
               showCenterToast(

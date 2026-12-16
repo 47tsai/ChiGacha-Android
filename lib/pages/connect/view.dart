@@ -2,6 +2,7 @@ import 'package:chigacha_android/foreground/connect.dart';
 import 'package:chigacha_android/foreground/root_connect.dart';
 import 'package:chigacha_android/foreground/shizuku_connect.dart';
 import 'package:chigacha_android/global_state.dart';
+import 'package:chigacha_android/theme.dart';
 import 'package:chigacha_android/components/widgets.dart';
 import 'package:chigacha_android/utils/developer_options.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -49,6 +50,7 @@ class ConnectPage extends StatelessWidget {
           if (!value) {logic.inProgress.value = false, logic.link.value = ""}
         });
     return Material(
+      color: ChiColors.canvas,
       child: Padding(
           padding: const EdgeInsets.only(left: 20, right: 20),
           child: Obx(
@@ -67,17 +69,17 @@ class ConnectPage extends StatelessWidget {
                       DeveloperOptionState.enabled => const Text(
                           "home.developer_option.enabled",
                           style: TextStyle(
-                              color: Colors.lightGreenAccent, fontSize: 16),
+                              color: ChiColors.success, fontSize: 16),
                         ).tr(),
                       DeveloperOptionState.unknown => const Text(
                           "home.developer_option.unknown",
                           style: TextStyle(
-                              color: Colors.amberAccent, fontSize: 16),
+                              color: ChiColors.warning, fontSize: 16),
                         ).tr(),
                       DeveloperOptionState.disabled => const Text(
                           "home.developer_option.disabled",
                           style:
-                              TextStyle(color: Colors.redAccent, fontSize: 16),
+                              TextStyle(color: ChiColors.danger, fontSize: 16),
                         ).tr(),
                     },
                   ],
@@ -88,7 +90,7 @@ class ConnectPage extends StatelessWidget {
                   const Text(
                     "home.developer_option.unknown_hint",
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.white70, fontSize: 13),
+                    style: TextStyle(color: ChiColors.textMuted, fontSize: 13),
                   ).tr(),
                 ],
                 const SizedBox(height: 12),
@@ -103,12 +105,12 @@ class ConnectPage extends StatelessWidget {
                         ? const Text(
                             "home.pairing.paired",
                             style: TextStyle(
-                                color: Colors.lightGreenAccent, fontSize: 16),
+                                color: ChiColors.success, fontSize: 16),
                           ).tr()
                         : const Text(
                             "home.pairing.wait_pairing",
                             style: TextStyle(
-                                color: Colors.redAccent, fontSize: 16),
+                                color: ChiColors.danger, fontSize: 16),
                           ).tr(),
                   ],
                 ),
@@ -117,7 +119,7 @@ class ConnectPage extends StatelessWidget {
                   const Text(
                     "home.root.enabled",
                     style: TextStyle(
-                        fontSize: 16, color: Colors.lightGreenAccent),
+                        fontSize: 16, color: ChiColors.success),
                   ).tr(),
                 ],
                 if (GlobalState.shizukuEnabled.value) ...[
@@ -125,7 +127,7 @@ class ConnectPage extends StatelessWidget {
                   const Text(
                     "home.shizuku.enabled",
                     style: TextStyle(
-                        fontSize: 16, color: Colors.lightGreenAccent),
+                        fontSize: 16, color: ChiColors.success),
                   ).tr(),
                 ],
                 const SizedBox(height: 24),
@@ -138,7 +140,7 @@ class ConnectPage extends StatelessWidget {
                   title: logic.inProgress.value
                       ? tr('connect.guide.in_progress')
                       : tr('connect.guide.connect'),
-                  bgColor: Colors.blueAccent.withValues(alpha: 0.8),
+                  bgColor: ChiColors.accent,
                   isEnable: ((logic.developerOptionState.value.isAvailable &&
                           GlobalState.hasCert.value) &&
                       !logic.inProgress.value),
@@ -149,7 +151,7 @@ class ConnectPage extends StatelessWidget {
                 const SizedBox(height: 20),
                 MainButton(
                   title: tr('connect.guide.reset'),
-                  bgColor: Colors.orangeAccent.withValues(alpha: 0.8),
+                  bgColor: ChiColors.surfaceSunken,
                   onTap: () {
                     doResetProcess();
                   },
@@ -161,7 +163,7 @@ class ConnectPage extends StatelessWidget {
                     title: logic.inProgress.value
                         ? tr('connect.guide.in_progress')
                         : tr('connect.guide.root_connect'),
-                    bgColor: Colors.blueAccent.withValues(alpha: 0.8),
+                    bgColor: ChiColors.accent,
                     isEnable: (GlobalState.rootEnabled.value &&
                         !logic.inProgress.value),
                     onTap: () {
@@ -175,7 +177,7 @@ class ConnectPage extends StatelessWidget {
                     title: logic.inProgress.value
                         ? tr('connect.guide.in_progress')
                         : tr('connect.guide.shizuku_connect'),
-                    bgColor: Colors.blueAccent.withValues(alpha: 0.8),
+                    bgColor: ChiColors.accent,
                     isEnable: (GlobalState.shizukuEnabled.value &&
                         !logic.inProgress.value),
                     onTap: () {
