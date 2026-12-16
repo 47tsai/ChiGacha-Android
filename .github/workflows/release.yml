@@ -1,4 +1,4 @@
-name: Release Android APKs
+name: Release ChiGacha Android APKs
 
 on:
   push:
@@ -122,9 +122,9 @@ jobs:
             if [[ ! -f "unsigned-apks/$name" ]]; then
               cp -- "$apk" "unsigned-apks/$name"
             fi
-          done < <(find build/app/outputs -type f -name 'ascent_*.apk' -print0 | sort -z)
-          if ! compgen -G 'unsigned-apks/ascent_*.apk' > /dev/null; then
-            echo '::error::No ascent_*.apk files found under build/app/outputs.'
+          done < <(find build/app/outputs -type f -name 'chigacha_*.apk' -print0 | sort -z)
+          if ! compgen -G 'unsigned-apks/chigacha_*.apk' > /dev/null; then
+            echo '::error::No chigacha_*.apk files found under build/app/outputs.'
             exit 1
           fi
 
@@ -137,7 +137,7 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          keystore="$RUNNER_TEMP/ascent-release.jks"
+          keystore="$RUNNER_TEMP/chigacha-release.p12"
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$keystore"
           export ANDROID_KEY_PASSWORD="${ANDROID_KEY_PASSWORD:-$ANDROID_KEYSTORE_PASSWORD}"
 
@@ -174,7 +174,7 @@ jobs:
           fi
 
           mkdir -p dist
-          for apk in unsigned-apks/ascent_*.apk; do
+          for apk in unsigned-apks/chigacha_*.apk; do
             name="$(basename "$apk")"
             aligned_apk="$RUNNER_TEMP/aligned-$name"
             "$zipalign" "${align_args[@]}" "$apk" "$aligned_apk"
@@ -209,7 +209,7 @@ jobs:
             release_args+=(--verify-tag)
           fi
           gh release create "$TAG" dist/*.apk dist/SHA256SUMS.txt \
-            --title "Ascent ${TAG#v}" --generate-notes "${release_args[@]}"
+            --title "ChiGacha ${TAG#v}" --generate-notes "${release_args[@]}"
 
       # GITHUB_TOKEN releases do not trigger the existing Discord workflow, so notify here.
       - name: Read release for Discord
@@ -248,4 +248,4 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
-          rm -f -- "$RUNNER_TEMP/ascent-release.jks"
+          rm -f -- "$RUNNER_TEMP/chigacha-release.p12"
