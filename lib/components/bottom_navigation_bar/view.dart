@@ -1,5 +1,4 @@
 import 'package:chigacha_android/global_state.dart';
-import 'package:chigacha_android/routes.dart';
 import 'package:chigacha_android/theme.dart';
 import 'package:easy_localization/easy_localization.dart' show tr;
 import 'package:flutter/material.dart';
@@ -21,13 +20,12 @@ class BottomNavigationBarComponent extends StatelessWidget {
               ),
               child: BottomNavigationBar(
               type: BottomNavigationBarType.fixed,
-              currentIndex: Routes.route2index(GlobalState.currentRoute.value),
+              currentIndex: GlobalState.currentTab.value,
               onTap: (index) {
-                GlobalState.currentRoute.value = Routes.index2route(index);
+                GlobalState.currentTab.value = index;
                 FlutterForegroundTask.isRunningService.then((value) => {
                       if (value) {FlutterForegroundTask.stopService()}
                     });
-                Get.toNamed(GlobalState.currentRoute.value);
               },
               backgroundColor: ChiColors.surface,
               selectedItemColor: ChiColors.accent,

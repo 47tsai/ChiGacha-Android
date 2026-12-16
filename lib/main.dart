@@ -2,7 +2,10 @@ import 'dart:io';
 
 import 'package:chigacha_android/global_state.dart';
 import 'package:chigacha_android/native/frb_generated.dart';
-import 'package:chigacha_android/routes.dart';
+import 'package:chigacha_android/pages/connect/view.dart';
+import 'package:chigacha_android/pages/info/view.dart';
+import 'package:chigacha_android/pages/pair/view.dart';
+import 'package:chigacha_android/pages/records/view.dart';
 import 'package:chigacha_android/theme.dart';
 import 'package:chigacha_android/utils/link_import.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -38,8 +41,29 @@ void main() async {
   );
 }
 
-class ChiGachaApp extends StatelessWidget {
+class ChiGachaApp extends StatefulWidget {
   const ChiGachaApp({super.key});
+
+  @override
+  State<ChiGachaApp> createState() => _ChiGachaAppState();
+}
+
+class _ChiGachaAppState extends State<ChiGachaApp> {
+  // 四個分頁只建立一次，IndexedStack 保活：
+  // 路由切換會銷毀紀錄頁的 WebView 平台視圖，切回來全黑跑不出來。
+  final List<Widget> _pages = [
+    const RecordsPage(),
+    ConnectPage(),
+    PairPage(),
+    InfoPage(),
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    initReceiveIntent();
+    initLogger();
+  }
 
   /// 系統分享進來的 log 檔案：撈出抽卡連結後走自動匯入。
   Future<void> _handleSharedFile(intent.Intent? receivedIntent) async {
@@ -77,35 +101,23 @@ class ChiGachaApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    initReceiveIntent();
     GlobalState.locale = context.deviceLocale.toString();
-    initLogger();
     SystemChrome.setSystemUIOverlayStyle(chiSystemUiOverlayStyle);
-    return MaterialApp(
-        theme: chiTheme(),
-        localizationsDelegates: context.localizationDelegates,
-        supportedLocales: context.supportedLocales,
-        locale: context.locale,
-        debugShowCheckedModeBanner: false,
-        home: Column(
-          children: [
-            Expanded(
-              child: Scaffold(
-                body: GetMaterialApp(
-                  theme: chiTheme(),
-                  initialRoute: Routes.defaultRoute,
-                  getPages: Routes.routes,
-                  defaultTransition: Transition.fade,
-                  debugShowCheckedModeBanner: false,
-                  routingCallback: (routing) {
-                    // Switch current route, mainly used for updating bottom navigation tab
-                    GlobalState.currentRoute.value = routing!.current;
-                  },
-                ),
-              ),
-            ),
-            BottomNavigationBarComponent()
-          ],
-        ));
+    // GetMaterialApp 當根：Get.dialog／Get.context 靠它的 navigator；
+    // 分頁切換不走路由，改 IndexedStack 保活四頁。
+    return GetMaterialApp(
+      theme: chiTheme(),
+      localizationsDelegates: context.localizationDelegates,
+      supportedLocales: context.supportedLocales,
+      locale: context.locale,
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        body: Obx(() => IndexedStack(
+              index: GlobalState.currentTab.value,
+              children: _pages,
+            )),
+        bottomNavigationBar: const BottomNavigationBarComponent(),
+      ),
+    );
   }
 }

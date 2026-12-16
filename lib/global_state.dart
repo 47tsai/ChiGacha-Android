@@ -10,10 +10,12 @@ import 'package:chigacha_android/utils/root.dart';
 import 'package:shizuku_api/shizuku_api.dart';
 
 class GlobalState {
-  static const version = "0.1.0";
+  static const version = "0.1.2";
 
   static const platform = MethodChannel('io.qzz.chi.gacha/main');
-  static Rx<String> currentRoute = "/records".obs;
+  // 目前分頁：0 紀錄／1 抓連結／2 配對／3 資訊。
+  // 分頁用 IndexedStack 保活切換，不走路由（路由銷毀 WebView 平台視圖會全黑）。
+  static RxInt currentTab = 0.obs;
   static late final Directory dataDir;
   static const String localizationAssetPath = "assets/translations";
   static Rx<bool> hasCert = false.obs;

@@ -45,7 +45,6 @@ void handleCapturedLink(String link) {
     ));
     return;
   }
-  GlobalState.currentRoute.value = '/records';
-  Get.toNamed('/records');
+  GlobalState.currentTab.value = 0;
   RecordsLogic.instance.openImport(game, link);
 }
