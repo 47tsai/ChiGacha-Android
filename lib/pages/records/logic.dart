@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
-import 'package:webview_flutter_android/webview_flutter_android.dart';
 
 /// 紀錄分頁：WebView 開 ChiGacha 網站，統計邏輯只有網站一份。
 /// controller 做成單例常駐，切分頁回來不會重載、localStorage（同步金鑰）保留。
@@ -44,11 +43,8 @@ class RecordsLogic extends GetxController {
       )
       ..loadRequest(Uri.parse(siteUrl));
 
-    // DOM storage：網站把同步金鑰存在 localStorage，必須開啟
-    final platform = controller.platform;
-    if (platform is AndroidWebViewController) {
-      platform.setDomStorageEnabled(true);
-    }
+    // DOM storage（localStorage 存同步金鑰）：webview_flutter_android
+    // 的 AndroidWebViewController 建構時預設開啟，無需另外設定。
   }
 
   /// 抓到連結後呼叫：載入對應遊戲的匯入頁，載入完成自動填入並點讀取。

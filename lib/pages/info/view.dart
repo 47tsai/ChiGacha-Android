@@ -36,7 +36,7 @@ class InfoPage extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            "info.description".tr(),
+            "info.description".tr(args: const []),
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 15),
           ),
@@ -53,7 +53,7 @@ class InfoPage extends StatelessWidget {
           const SizedBox(height: 20),
           // 上游授權標示（AGPL-3.0）：抓連結核心 fork 自 4o3F/Ascent
           Text(
-            "info.credit".tr(),
+            "info.credit".tr(args: const []),
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 13, color: Colors.white70),
           ),
