@@ -6,7 +6,9 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
+// ignore: implementation_imports
 import 'package:easy_localization/src/easy_localization_controller.dart';
+// ignore: implementation_imports
 import 'package:easy_localization/src/localization.dart';
 import 'package:get/get.dart';
 import 'package:chigacha_android/utils/root.dart';
@@ -99,6 +101,7 @@ class RootConnectForegroundTask {
     if (await FlutterForegroundTask.isRunningService) {
       await FlutterForegroundTask.stopService();
     }
+    // ignore: invalid_use_of_visible_for_testing_member
     FlutterForegroundTask.dataCallbacks.clear();
     FlutterForegroundTask.addTaskDataCallback((dynamic data) {
       if (data is String) {

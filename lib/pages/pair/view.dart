@@ -16,7 +16,7 @@ class PairPage extends StatelessWidget {
   PairPage({super.key});
 
   final logic = Get.put(PairLogic());
-  PairForegroundTask pairForegroundTask = PairForegroundTask();
+  final PairForegroundTask pairForegroundTask = PairForegroundTask();
 
   Future<void> doPair() async {
     // Call out developer option intent

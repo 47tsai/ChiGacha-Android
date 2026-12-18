@@ -10,7 +10,9 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
+// ignore: implementation_imports
 import 'package:easy_localization/src/easy_localization_controller.dart';
+// ignore: implementation_imports
 import 'package:easy_localization/src/localization.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge.dart';
 import 'package:get/get.dart';
@@ -22,13 +24,13 @@ void startCallback() {
   FlutterForegroundTask.setTaskHandler(ConnectTaskHandler());
 }
 
-enum ConnectStatus { WAIT_PORT, WAIT_LINK }
+enum ConnectStatus { waitPort, waitLink }
 
 class ConnectTaskHandler extends TaskHandler {
   String port = "";
   String link = "";
   static late MDnsClient mDnsClient;
-  ConnectStatus status = ConnectStatus.WAIT_PORT;
+  ConnectStatus status = ConnectStatus.waitPort;
 
   Future<void> loadTranslations() async {
     //this will only set EasyLocalizationController.savedLocale
@@ -56,9 +58,9 @@ class ConnectTaskHandler extends TaskHandler {
   }
 
   Future<void> startMDNS() async {
-    print("Start listening to mDNS");
+    debugPrint("Start listening to mDNS");
     await mDnsClient.start();
-    while (status == ConnectStatus.WAIT_PORT) {
+    while (status == ConnectStatus.waitPort) {
       await for (final PtrResourceRecord ptr
           in mDnsClient.lookup<PtrResourceRecord>(
               ResourceRecordQuery.serverPointer('_adb-tls-connect._tcp'))) {
@@ -66,7 +68,7 @@ class ConnectTaskHandler extends TaskHandler {
             in mDnsClient.lookup<SrvResourceRecord>(
                 ResourceRecordQuery.service(ptr.domainName))) {
           port = srv.port.toString();
-          status = ConnectStatus.WAIT_LINK;
+          status = ConnectStatus.waitLink;
           waitLink();
         }
       }
@@ -144,7 +146,7 @@ class ConnectTaskHandler extends TaskHandler {
 
   @override
   void onNotificationReplied(String id, String reply) {
-    if (status == ConnectStatus.WAIT_PORT) {
+    if (status == ConnectStatus.waitPort) {
       if (reply.length > 5) {
         FlutterForegroundTask.updateService(
           notificationText: tr('connect.notification_description.fail'),
@@ -153,7 +155,7 @@ class ConnectTaskHandler extends TaskHandler {
       }
       if (int.tryParse(reply) != null) {
         port = reply;
-        status = ConnectStatus.WAIT_LINK;
+        status = ConnectStatus.waitLink;
         waitLink();
       }
     }
@@ -183,6 +185,7 @@ class ConnectForegroundTask {
     if (await FlutterForegroundTask.isRunningService) {
       await FlutterForegroundTask.stopService();
     }
+    // ignore: invalid_use_of_visible_for_testing_member
     FlutterForegroundTask.dataCallbacks.clear();
     FlutterForegroundTask.addTaskDataCallback((dynamic data) {
       if (data is String) {
