@@ -10,7 +10,7 @@ import 'package:chigacha_android/utils/root.dart';
 import 'package:shizuku_api/shizuku_api.dart';
 
 class GlobalState {
-  static const version = "0.1.2";
+  static const version = "0.1.3";
 
   static const platform = MethodChannel('io.qzz.chi.gacha/main');
   // 目前分頁：0 紀錄／1 抓連結／2 配對／3 資訊。
