@@ -50,7 +50,7 @@ class ConnectPage extends StatelessWidget {
           if (!value) {logic.inProgress.value = false, logic.link.value = ""}
         });
     return Material(
-      color: ChiColors.canvas,
+      color: context.chi.canvas,
       child: Padding(
           padding: const EdgeInsets.only(left: 20, right: 20),
           child: Obx(
@@ -61,25 +61,25 @@ class ConnectPage extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Text(
+                    Text(
                       "home.developer_option.status",
                       style: TextStyle(fontSize: 16),
                     ).tr(),
                     switch (logic.developerOptionState.value) {
-                      DeveloperOptionState.enabled => const Text(
+                      DeveloperOptionState.enabled => Text(
                           "home.developer_option.enabled",
                           style: TextStyle(
-                              color: ChiColors.success, fontSize: 16),
+                              color: context.chi.success, fontSize: 16),
                         ).tr(),
-                      DeveloperOptionState.unknown => const Text(
+                      DeveloperOptionState.unknown => Text(
                           "home.developer_option.unknown",
                           style: TextStyle(
-                              color: ChiColors.warning, fontSize: 16),
+                              color: context.chi.warning, fontSize: 16),
                         ).tr(),
-                      DeveloperOptionState.disabled => const Text(
+                      DeveloperOptionState.disabled => Text(
                           "home.developer_option.disabled",
                           style:
-                              TextStyle(color: ChiColors.danger, fontSize: 16),
+                              TextStyle(color: context.chi.danger, fontSize: 16),
                         ).tr(),
                     },
                   ],
@@ -87,51 +87,51 @@ class ConnectPage extends StatelessWidget {
                 if (logic.developerOptionState.value ==
                     DeveloperOptionState.unknown) ...[
                   const SizedBox(height: 8),
-                  const Text(
+                  Text(
                     "home.developer_option.unknown_hint",
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: ChiColors.textMuted, fontSize: 13),
+                    style: TextStyle(color: context.chi.textMuted, fontSize: 13),
                   ).tr(),
                 ],
                 const SizedBox(height: 12),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Text(
+                    Text(
                       "home.pairing.status",
                       style: TextStyle(fontSize: 16),
                     ).tr(),
                     GlobalState.hasCert.value
-                        ? const Text(
+                        ? Text(
                             "home.pairing.paired",
                             style: TextStyle(
-                                color: ChiColors.success, fontSize: 16),
+                                color: context.chi.success, fontSize: 16),
                           ).tr()
-                        : const Text(
+                        : Text(
                             "home.pairing.wait_pairing",
                             style: TextStyle(
-                                color: ChiColors.danger, fontSize: 16),
+                                color: context.chi.danger, fontSize: 16),
                           ).tr(),
                   ],
                 ),
                 if (GlobalState.rootEnabled.value) ...[
                   const SizedBox(height: 12),
-                  const Text(
+                  Text(
                     "home.root.enabled",
                     style: TextStyle(
-                        fontSize: 16, color: ChiColors.success),
+                        fontSize: 16, color: context.chi.success),
                   ).tr(),
                 ],
                 if (GlobalState.shizukuEnabled.value) ...[
                   const SizedBox(height: 12),
-                  const Text(
+                  Text(
                     "home.shizuku.enabled",
                     style: TextStyle(
-                        fontSize: 16, color: ChiColors.success),
+                        fontSize: 16, color: context.chi.success),
                   ).tr(),
                 ],
                 const SizedBox(height: 24),
-                const Text(
+                Text(
                   'connect.guide.prepare_guide',
                   style: TextStyle(fontSize: 20),
                 ).tr(),
@@ -140,8 +140,7 @@ class ConnectPage extends StatelessWidget {
                   title: logic.inProgress.value
                       ? tr('connect.guide.in_progress')
                       : tr('connect.guide.connect'),
-                  bgColor: ChiColors.accent,
-                  isEnable: ((logic.developerOptionState.value.isAvailable &&
+                                    isEnable: ((logic.developerOptionState.value.isAvailable &&
                           GlobalState.hasCert.value) &&
                       !logic.inProgress.value),
                   onTap: () {
@@ -151,7 +150,7 @@ class ConnectPage extends StatelessWidget {
                 const SizedBox(height: 20),
                 MainButton(
                   title: tr('connect.guide.reset'),
-                  bgColor: ChiColors.surfaceSunken,
+                  secondary: true,
                   onTap: () {
                     doResetProcess();
                   },
@@ -163,8 +162,7 @@ class ConnectPage extends StatelessWidget {
                     title: logic.inProgress.value
                         ? tr('connect.guide.in_progress')
                         : tr('connect.guide.root_connect'),
-                    bgColor: ChiColors.accent,
-                    isEnable: (GlobalState.rootEnabled.value &&
+                                        isEnable: (GlobalState.rootEnabled.value &&
                         !logic.inProgress.value),
                     onTap: () {
                       doRootConnect();
@@ -177,8 +175,7 @@ class ConnectPage extends StatelessWidget {
                     title: logic.inProgress.value
                         ? tr('connect.guide.in_progress')
                         : tr('connect.guide.shizuku_connect'),
-                    bgColor: ChiColors.accent,
-                    isEnable: (GlobalState.shizukuEnabled.value &&
+                                        isEnable: (GlobalState.shizukuEnabled.value &&
                         !logic.inProgress.value),
                     onTap: () {
                       doShizukuConnect();

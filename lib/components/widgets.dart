@@ -9,35 +9,35 @@ class MainButton extends StatelessWidget {
   const MainButton({
     super.key,
     required this.title,
-    this.bgColor,
+    this.secondary = false,
+    this.success = false,
     this.isEnable = true,
     this.onTap,
   });
 
   final String title;
-  final Color? bgColor;
+  // 次要按鈕：sunken 底＋邊框；success：成功色底（如複製連結）
+  final bool secondary;
+  final bool success;
   final bool isEnable;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    final Color color = bgColor ?? ChiColors.accent;
-    // 次要按鈕（sunken 底）用淺色字＋邊框，主要按鈕（accent 底）用深色字
-    final bool secondary = color == ChiColors.surfaceSunken;
+    final c = context.chi;
+    final Color color =
+        secondary ? c.surfaceSunken : (success ? c.success : c.accent);
     return FilledButton(
       onPressed: isEnable ? onTap : null,
       style: FilledButton.styleFrom(
         minimumSize: const Size.fromHeight(_buttonHeight),
         shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(_buttonRadius)),
-        side: secondary
-            ? const BorderSide(color: ChiColors.borderStrong)
-            : null,
+        side: secondary ? BorderSide(color: c.borderStrong) : null,
         backgroundColor: color,
-        foregroundColor:
-            secondary ? ChiColors.textPrimary : ChiColors.onAccent,
-        disabledBackgroundColor: ChiColors.surfaceRaised,
-        disabledForegroundColor: ChiColors.textMuted,
+        foregroundColor: secondary ? c.textPrimary : c.onAccent,
+        disabledBackgroundColor: c.surfaceRaised,
+        disabledForegroundColor: c.textMuted,
         textStyle: const TextStyle(fontSize: 16),
       ),
       child: Text(title),
@@ -50,27 +50,24 @@ class GhostButton extends StatelessWidget {
   const GhostButton({
     super.key,
     required this.title,
-    this.bgColor,
-    this.titleColor,
     this.onTap,
   });
 
   final String title;
-  final Color? bgColor;
-  final Color? titleColor;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
+    final c = context.chi;
     return FilledButton(
       onPressed: onTap,
       style: FilledButton.styleFrom(
         minimumSize: const Size.fromHeight(_buttonHeight),
         shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(_buttonRadius)),
-        backgroundColor: bgColor ?? ChiColors.surfaceSunken,
-        foregroundColor: titleColor ?? ChiColors.textPrimary,
-        side: const BorderSide(color: ChiColors.borderStrong),
+        backgroundColor: c.surfaceSunken,
+        foregroundColor: c.textPrimary,
+        side: BorderSide(color: c.borderStrong),
         textStyle: const TextStyle(fontSize: 16),
       ),
       child: Text(title),
@@ -86,23 +83,24 @@ class ScrollableTextDialog extends StatelessWidget {
     required this.title,
     required this.contentText,
     required this.submitText,
-    this.submitBgColor,
+    this.submitSuccess = false,
     this.onSubmitClick,
   });
 
   final String title;
   final String contentText;
   final String submitText;
-  final Color? submitBgColor;
+  final bool submitSuccess;
   final VoidCallback? onSubmitClick;
 
   @override
   Widget build(BuildContext context) {
+    final c = context.chi;
     return Dialog(
-      backgroundColor: ChiColors.surface,
+      backgroundColor: c.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        side: const BorderSide(color: ChiColors.borderSubtle),
+        side: BorderSide(color: c.borderSubtle),
       ),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(20, 8, 8, 20),
@@ -115,15 +113,14 @@ class ScrollableTextDialog extends StatelessWidget {
                 Expanded(
                   child: Text(
                     title,
-                    style: const TextStyle(
-                        color: ChiColors.textPrimary,
+                    style: TextStyle(
+                        color: c.textPrimary,
                         fontSize: 18,
                         fontWeight: FontWeight.w600),
                   ),
                 ),
                 IconButton(
-                  icon: const Icon(Icons.close,
-                      color: ChiColors.textSecondary),
+                  icon: Icon(Icons.close, color: c.textSecondary),
                   onPressed: () => Navigator.of(context).pop(),
                 ),
               ],
@@ -136,8 +133,8 @@ class ScrollableTextDialog extends StatelessWidget {
                 child: SingleChildScrollView(
                   child: SelectableText(
                     contentText,
-                    style: const TextStyle(
-                        color: ChiColors.textSecondary, fontSize: 14),
+                    style:
+                        TextStyle(color: c.textSecondary, fontSize: 14),
                   ),
                 ),
               ),
@@ -147,7 +144,7 @@ class ScrollableTextDialog extends StatelessWidget {
               padding: const EdgeInsets.only(right: 12),
               child: MainButton(
                 title: submitText,
-                bgColor: submitBgColor,
+                success: submitSuccess,
                 onTap: onSubmitClick,
               ),
             ),
@@ -171,7 +168,7 @@ void showCenterToast({
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 40),
           child: Material(
-            color: ChiColors.surfaceRaised,
+            color: context.chi.surfaceRaised,
             borderRadius: BorderRadius.circular(12),
             child: Padding(
               padding:
@@ -179,8 +176,8 @@ void showCenterToast({
               child: Text(
                 text,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
-                    color: ChiColors.textPrimary, fontSize: 14),
+                style: TextStyle(
+                    color: context.chi.textPrimary, fontSize: 14),
               ),
             ),
           ),

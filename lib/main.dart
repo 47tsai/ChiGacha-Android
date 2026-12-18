@@ -48,7 +48,8 @@ class ChiGachaApp extends StatefulWidget {
   State<ChiGachaApp> createState() => _ChiGachaAppState();
 }
 
-class _ChiGachaAppState extends State<ChiGachaApp> {
+class _ChiGachaAppState extends State<ChiGachaApp>
+    with WidgetsBindingObserver {
   // 四個分頁只建立一次，IndexedStack 保活：
   // 路由切換會銷毀紀錄頁的 WebView 平台視圖，切回來全黑跑不出來。
   final List<Widget> _pages = [
@@ -63,6 +64,19 @@ class _ChiGachaAppState extends State<ChiGachaApp> {
     super.initState();
     initReceiveIntent();
     initLogger();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  // 系統深淺色改變時（模式＝跟隨系統）重繪外殼與狀態列
+  @override
+  void didChangePlatformBrightness() {
+    setState(() {});
   }
 
   /// 系統分享進來的 log 檔案：撈出抽卡連結後走自動匯入。
@@ -102,11 +116,15 @@ class _ChiGachaAppState extends State<ChiGachaApp> {
   @override
   Widget build(BuildContext context) {
     GlobalState.locale = context.deviceLocale.toString();
-    SystemChrome.setSystemUIOverlayStyle(chiSystemUiOverlayStyle);
     // GetMaterialApp 當根：Get.dialog／Get.context 靠它的 navigator；
     // 分頁切換不走路由，改 IndexedStack 保活四頁。
-    return GetMaterialApp(
-      theme: chiTheme(),
+    return Obx(() {
+      SystemChrome.setSystemUIOverlayStyle(
+          chiSystemUiOverlayStyle(GlobalState.effectiveBrightness));
+      return GetMaterialApp(
+      theme: chiTheme(Brightness.light),
+      darkTheme: chiTheme(Brightness.dark),
+      themeMode: GlobalState.themeMode.value,
       localizationsDelegates: context.localizationDelegates,
       supportedLocales: context.supportedLocales,
       locale: context.locale,
@@ -118,6 +136,7 @@ class _ChiGachaAppState extends State<ChiGachaApp> {
             )),
         bottomNavigationBar: const BottomNavigationBarComponent(),
       ),
-    );
+      );
+    });
   }
 }

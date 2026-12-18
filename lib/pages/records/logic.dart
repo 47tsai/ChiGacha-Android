@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:chigacha_android/global_state.dart';
 import 'package:chigacha_android/theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -22,7 +23,7 @@ class RecordsLogic extends GetxController {
   RecordsLogic._() {
     controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..setBackgroundColor(ChiColors.canvas) // 載入時不白閃
+      ..setBackgroundColor(GlobalState.effectivePalette.canvas) // 載入時不閃色
       ..setNavigationDelegate(
         NavigationDelegate(
           onNavigationRequest: (request) async {
@@ -39,6 +40,8 @@ class RecordsLogic extends GetxController {
           },
           onPageFinished: (url) {
             _tryInjectPendingLink(url);
+            // 網站裡切過主題的話，外殼跟上（以網站為準）
+            syncThemeFromSite();
           },
         ),
       )
@@ -46,6 +49,42 @@ class RecordsLogic extends GetxController {
 
     // DOM storage（localStorage 存同步金鑰）：webview_flutter_android
     // 的 AndroidWebViewController 建構時預設開啟，無需另外設定。
+  }
+
+  /// App 端選了主題模式：寫進網站 localStorage 並即時套用，不重載頁面。
+  void applyThemeMode(ThemeMode mode) {
+    controller.setBackgroundColor(GlobalState.effectivePalette.canvas);
+    final name = themeModeName(mode);
+    controller.runJavaScript('''
+      (function () {
+        try { localStorage.setItem('chi-theme-mode', '$name'); } catch (e) {}
+        var eff = '$name' === 'system'
+          ? (window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark' : 'light')
+          : '$name';
+        document.documentElement.setAttribute('data-chi-theme', eff);
+      })();
+    ''');
+  }
+
+  /// 讀網站目前的主題模式，與 App 不同就以網站為準更新外殼。
+  /// 紀錄頁載入完成、切回紀錄分頁時呼叫。
+  Future<void> syncThemeFromSite() async {
+    try {
+      final result = await controller.runJavaScriptReturningResult(
+          "localStorage.getItem('chi-theme-mode') || 'system'");
+      // Android 回傳可能是帶引號的字串，統一去掉引號再判斷
+      final name = result.toString().replaceAll('"', '').trim();
+      if (name != 'system' && name != 'light' && name != 'dark') return;
+      final siteMode = parseThemeMode(name);
+      if (siteMode != GlobalState.themeMode.value) {
+        GlobalState.setThemeMode(siteMode);
+        controller
+            .setBackgroundColor(GlobalState.effectivePalette.canvas);
+      }
+    } catch (_) {
+      // 頁面還沒載入完等情況，略過即可，下次載入完成會再同步
+    }
   }
 
   /// 抓到連結後呼叫：載入對應遊戲的匯入頁，載入完成自動填入並點讀取。

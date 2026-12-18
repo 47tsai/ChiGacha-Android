@@ -4,8 +4,7 @@
     "home": "主页",
     "pair": "配对",
     "connect": "连接",
-    "info": "关于",
-    "records": "记录"
+    "info": "关于"
   },
   "home": {
     "star": "如果你喜欢Ascent 请给个Star吧 ;D",
@@ -101,16 +100,16 @@
     "ok": "更新",
     "cancel": "暂不更新"
   },
-  "error": {
+  "error" : {
     "title": "请联系技术支持",
     "copy": "复制",
     "copied": "已复制"
   },
   "settings": {
-    "disable_auto_detect_port": "关闭端口自动检测"
-  },
-  "info": {
-    "description": "抽卡记录查看与链接抓取。记录页是 ChiGacha 网站，抓到崩铁／鸣潮链接后会自动导入并同步。",
-    "credit": "抓链接核心 fork 自 4o3F 的 Ascent（AGPL-3.0），已移除其 Mixpanel 分析。"
+    "disable_auto_detect_port": "关闭端口自动检测",
+    "theme_mode": "主题模式",
+    "theme_system": "跟随系统",
+    "theme_light": "浅色",
+    "theme_dark": "深色"
   }
 }

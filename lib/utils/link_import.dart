@@ -1,5 +1,4 @@
 import 'package:chigacha_android/components/widgets.dart';
-import 'package:chigacha_android/theme.dart';
 import 'package:chigacha_android/global_state.dart';
 import 'package:chigacha_android/pages/records/logic.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -34,7 +33,7 @@ void handleCapturedLink(String link) {
       title: tr("connect.link_action.title"),
       contentText: link,
       submitText: tr("connect.link_action.copy_button"),
-      submitBgColor: ChiColors.success,
+      submitSuccess: true,
       onSubmitClick: () {
         Clipboard.setData(ClipboardData(text: link));
         showCenterToast(

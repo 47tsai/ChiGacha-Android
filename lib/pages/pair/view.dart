@@ -51,7 +51,7 @@ class PairPage extends StatelessWidget {
       }
     });
     return Material(
-      color: ChiColors.canvas,
+      color: context.chi.canvas,
       child: Padding(
         padding: const EdgeInsets.only(left: 20, right: 20),
         child: Obx(
@@ -59,7 +59,7 @@ class PairPage extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              const Text(
+              Text(
                 'pair.guide.prepare_guide',
                 style: TextStyle(fontSize: 20),
               ).tr(),
@@ -68,8 +68,7 @@ class PairPage extends StatelessWidget {
               ),
               MainButton(
                 title: tr('pair.guide.pair'),
-                bgColor: ChiColors.accent,
-                isEnable: (logic.developerOptionState.value.isAvailable &&
+                                isEnable: (logic.developerOptionState.value.isAvailable &&
                     !GlobalState.hasCert.value),
                 onTap: () {
                   doPair();
@@ -80,7 +79,7 @@ class PairPage extends StatelessWidget {
               ),
               MainButton(
                 title: tr('pair.guide.reset'),
-                bgColor: ChiColors.surfaceSunken,
+                secondary: true,
                 isEnable: (logic.developerOptionState.value.isAvailable &&
                     GlobalState.hasCert.value),
                 onTap: () {

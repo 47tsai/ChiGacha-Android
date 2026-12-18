@@ -34,7 +34,7 @@ class _RecordsPageState extends State<RecordsPage> {
         }
       },
       child: Material(
-        color: ChiColors.canvas,
+        color: context.chi.canvas,
         // 狀態列安全區：WebView 不能鑽到狀態列底下，網站標題會被切掉
         child: SafeArea(
           bottom: false,

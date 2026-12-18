@@ -4,8 +4,7 @@
     "home": "Home",
     "pair": "Pair",
     "connect": "Connect",
-    "info": "Info",
-    "records": "Records"
+    "info": "Info"
   },
   "home": {
     "star": "If you like Ascent, Star it ;D",
@@ -107,10 +106,10 @@
     "copied": "Copied"
   },
   "settings": {
-    "disable_auto_detect_port": "Disable auto detect port"
-  },
-  "info": {
-    "description": "Gacha record viewer and link capture. The records tab is the ChiGacha website; captured HSR/Wuthering Waves links are imported and synced automatically.",
-    "credit": "Link capture core forked from Ascent by 4o3F (AGPL-3.0); its Mixpanel analytics has been removed."
+    "disable_auto_detect_port": "Disable auto detect port",
+    "theme_mode": "Theme",
+    "theme_system": "System",
+    "theme_light": "Light",
+    "theme_dark": "Dark"
   }
 }

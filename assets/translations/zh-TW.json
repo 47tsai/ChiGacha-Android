@@ -95,7 +95,15 @@
     "notification_title": "ChiGacha Root 抓連結"
   },
   "settings": {
-    "disable_auto_detect_port": "關閉連接埠自動偵測"
+    "disable_auto_detect_port": "關閉連接埠自動偵測",
+    "theme_mode": "主題模式",
+    "theme_system": "跟隨系統",
+    "theme_light": "淺色",
+    "theme_dark": "深色",
+    "theme_dark": "深色",
+    "theme_light": "淺色",
+    "theme_mode": "主題模式",
+    "theme_system": "跟隨系統"
   },
   "shizuku_connect": {
     "notification_description": {
