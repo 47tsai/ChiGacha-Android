@@ -12,7 +12,7 @@ import 'package:flutter/material.dart' show Brightness, ThemeMode;
 import 'package:shizuku_api/shizuku_api.dart';
 
 class GlobalState {
-  static const version = "0.1.4";
+  static const version = "0.1.5";
 
   static const platform = MethodChannel('io.qzz.chi.gacha/main');
   // 目前分頁：0 紀錄／1 抓連結／2 配對／3 資訊。

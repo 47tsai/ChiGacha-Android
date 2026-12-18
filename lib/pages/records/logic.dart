@@ -55,14 +55,15 @@ class RecordsLogic extends GetxController {
   void applyThemeMode(ThemeMode mode) {
     controller.setBackgroundColor(GlobalState.effectivePalette.canvas);
     final name = themeModeName(mode);
+    // WebView 的 prefers-color-scheme 不跟系統（實測恆為 dark），
+    // 跟隨系統時有效亮度一律由 App 端算好注入，不問 matchMedia。
+    final eff = GlobalState.effectiveBrightness == Brightness.dark
+        ? 'dark'
+        : 'light';
     controller.runJavaScript('''
       (function () {
         try { localStorage.setItem('chi-theme-mode', '$name'); } catch (e) {}
-        var eff = '$name' === 'system'
-          ? (window.matchMedia('(prefers-color-scheme: dark)').matches
-              ? 'dark' : 'light')
-          : '$name';
-        document.documentElement.setAttribute('data-chi-theme', eff);
+        document.documentElement.setAttribute('data-chi-theme', '$eff');
       })();
     ''');
   }
@@ -79,9 +80,10 @@ class RecordsLogic extends GetxController {
       final siteMode = parseThemeMode(name);
       if (siteMode != GlobalState.themeMode.value) {
         GlobalState.setThemeMode(siteMode);
-        controller
-            .setBackgroundColor(GlobalState.effectivePalette.canvas);
       }
+      // 網站載入時用 matchMedia 算的亮度在 WebView 裡不可靠，
+      // 每次載入完成都用 App 端有效亮度覆寫一次。
+      applyThemeMode(GlobalState.themeMode.value);
     } catch (_) {
       // 頁面還沒載入完等情況，略過即可，下次載入完成會再同步
     }

@@ -5,6 +5,7 @@ import 'package:chigacha_android/native/frb_generated.dart';
 import 'package:chigacha_android/pages/connect/view.dart';
 import 'package:chigacha_android/pages/info/view.dart';
 import 'package:chigacha_android/pages/pair/view.dart';
+import 'package:chigacha_android/pages/records/logic.dart';
 import 'package:chigacha_android/pages/records/view.dart';
 import 'package:chigacha_android/theme.dart';
 import 'package:chigacha_android/utils/link_import.dart';
@@ -77,6 +78,8 @@ class _ChiGachaAppState extends State<ChiGachaApp>
   @override
   void didChangePlatformBrightness() {
     setState(() {});
+    // 網站亮度由 App 注入，系統切換時同步更新 WebView
+    RecordsLogic.instance.applyThemeMode(GlobalState.themeMode.value);
   }
 
   /// 系統分享進來的 log 檔案：撈出抽卡連結後走自動匯入。
