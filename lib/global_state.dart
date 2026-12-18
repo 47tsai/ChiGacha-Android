@@ -77,10 +77,10 @@ class GlobalState {
     }
 
     rootEnabled.value = await Root.isRooted();
-    final _shizukuApiPlugin = ShizukuApi();
-    if ((await _shizukuApiPlugin.pingBinder() ?? false) &&
-        (await _shizukuApiPlugin.checkPermission() ?? false) &&
-        (await _shizukuApiPlugin.requestPermission() ?? false)) {
+    final shizukuApiPlugin = ShizukuApi();
+    if ((await shizukuApiPlugin.pingBinder() ?? false) &&
+        (await shizukuApiPlugin.checkPermission() ?? false) &&
+        (await shizukuApiPlugin.requestPermission() ?? false)) {
       shizukuEnabled.value = true;
     }
   }

@@ -6,7 +6,9 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
+// ignore: implementation_imports
 import 'package:easy_localization/src/easy_localization_controller.dart';
+// ignore: implementation_imports
 import 'package:easy_localization/src/localization.dart';
 import 'package:get/get.dart';
 import 'package:shizuku_api/shizuku_api.dart';
@@ -50,9 +52,9 @@ class ShizukuConnectTaskHandler extends TaskHandler {
       notificationText: tr('shizuku_connect.notification_description.waiting'),
     );
 
-    final _shizukuApiPlugin = ShizukuApi();
+    final shizukuApiPlugin = ShizukuApi();
     while (link.isEmpty) {
-      String? data = await _shizukuApiPlugin.runCommand(
+      String? data = await shizukuApiPlugin.runCommand(
           "logcat -d | grep -E 'https://(webstatic|hk4e-api|webstatic-sea|hk4e-api-os|api-takumi|api-os-takumi|gs|aki-gm-resources-oversea).(mihoyo\\.com|hoyoverse\\.com|aki-game\\.net|aki-game\\.com)' | grep -i 'gacha' | tail -n 1");
       if (data != null && data.trim().isNotEmpty) {
         link = data.trim();
@@ -99,6 +101,7 @@ class ShizukuConnectForegroundTask {
     if (await FlutterForegroundTask.isRunningService) {
       await FlutterForegroundTask.stopService();
     }
+    // ignore: invalid_use_of_visible_for_testing_member
     FlutterForegroundTask.dataCallbacks.clear();
     FlutterForegroundTask.addTaskDataCallback((dynamic data) {
       if (data is String) {

@@ -16,10 +16,10 @@ class ConnectPage extends StatelessWidget {
   ConnectPage({super.key});
 
   final logic = Get.put(ConnectLogic());
-  ConnectForegroundTask connectForegroundTask = ConnectForegroundTask();
-  RootConnectForegroundTask rootConnectForegroundTask =
+  final ConnectForegroundTask connectForegroundTask = ConnectForegroundTask();
+  final RootConnectForegroundTask rootConnectForegroundTask =
       RootConnectForegroundTask();
-  ShizukuConnectForegroundTask shizukuConnectForegroundTask = ShizukuConnectForegroundTask();
+  final ShizukuConnectForegroundTask shizukuConnectForegroundTask = ShizukuConnectForegroundTask();
 
   Future<void> doConnect() async {
     logic.inProgress.value = true;

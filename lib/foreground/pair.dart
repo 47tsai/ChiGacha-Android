@@ -11,7 +11,9 @@ import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge.dart';
 import 'package:get/get.dart';
 import 'package:multicast_dns/multicast_dns.dart';
+// ignore: implementation_imports
 import 'package:easy_localization/src/easy_localization_controller.dart';
+// ignore: implementation_imports
 import 'package:easy_localization/src/localization.dart';
 
 // Top level callback function, will run in isolated
@@ -21,11 +23,11 @@ void startCallback() {
   FlutterForegroundTask.setTaskHandler(PairTaskHandler());
 }
 
-enum PairStatus { WAIT_PORT, WAIT_CODE }
+enum PairStatus { waitPort, waitCode }
 
 // This will run in the foreground service isolated
 class PairTaskHandler extends TaskHandler {
-  PairStatus status = PairStatus.WAIT_PORT;
+  PairStatus status = PairStatus.waitPort;
   String port = "";
   String code = "";
   static late MDnsClient mDnsClient;
@@ -56,9 +58,9 @@ class PairTaskHandler extends TaskHandler {
   }
 
   Future<void> startMDNS() async {
-    print("Start listening to mDNS");
+    debugPrint("Start listening to mDNS");
     await mDnsClient.start();
-    while (status == PairStatus.WAIT_PORT) {
+    while (status == PairStatus.waitPort) {
       await for (final PtrResourceRecord ptr
           in mDnsClient.lookup<PtrResourceRecord>(
               ResourceRecordQuery.serverPointer('_adb-tls-pairing._tcp'))) {
@@ -66,7 +68,7 @@ class PairTaskHandler extends TaskHandler {
             in mDnsClient.lookup<SrvResourceRecord>(
                 ResourceRecordQuery.service(ptr.domainName))) {
           port = srv.port.toString();
-          status = PairStatus.WAIT_CODE;
+          status = PairStatus.waitCode;
           waitCode();
         }
       }
@@ -144,15 +146,15 @@ class PairTaskHandler extends TaskHandler {
   void onNotificationReplied(String id, String reply) {
     reply = reply.trim();
     switch (status) {
-      case PairStatus.WAIT_PORT:
+      case PairStatus.waitPort:
         final int? replyPort = int.tryParse(reply);
         if (replyPort != null && replyPort > 0 && replyPort <= 65535) {
           port = reply;
-          status = PairStatus.WAIT_CODE;
+          status = PairStatus.waitCode;
           waitCode();
         }
         break;
-      case PairStatus.WAIT_CODE:
+      case PairStatus.waitCode:
         // Ignore invalid input to keep waiting, pairing code is always 6 digits
         if (!RegExp(r'^\d{6}$').hasMatch(reply)) {
           break;
