@@ -9,7 +9,7 @@ import 'package:get/get.dart';
 /// 依連結內容判斷遊戲，回傳 ChiGacha 遊戲 id；判斷不出來回 null。
 /// HoYo 連結看 game_biz 參數，鳴潮 Convene 連結看主機名。
 String? detectGame(String link) {
-  if (link.contains('aki-gm-resources-oversea')) return 'ww';
+  if (link.contains('aki-gm-resources')) return 'ww'; // 海外 -oversea 與國內主機名都算
   final uri = Uri.tryParse(link);
   switch (uri?.queryParameters['game_biz']) {
     case 'hkrpg_global':
