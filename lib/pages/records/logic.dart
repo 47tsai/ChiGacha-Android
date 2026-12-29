@@ -89,7 +89,7 @@ class RecordsLogic extends GetxController {
     }
   }
 
-  /// 抓到連結後呼叫：載入共用匯入頁（舊的 <game>-import.html 只剩轉跳，
+  /// 抓到連結後呼叫：載入共用匯入頁（舊的各遊戲匯入頁只剩轉跳，
   /// 在轉跳頁注入會隨轉跳消失），載入完成自動填入並點讀取。
   void openImport(String game, String link) {
     _pendingGame = game;
