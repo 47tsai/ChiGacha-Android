@@ -89,22 +89,29 @@ class RecordsLogic extends GetxController {
     }
   }
 
-  /// 抓到連結後呼叫：載入對應遊戲的匯入頁，載入完成自動填入並點讀取。
+  /// 抓到連結後呼叫：載入共用匯入頁（舊的 <game>-import.html 只剩轉跳，
+  /// 在轉跳頁注入會隨轉跳消失），載入完成自動填入並點讀取。
   void openImport(String game, String link) {
     _pendingGame = game;
     _pendingLink = link;
-    controller.loadRequest(Uri.parse('$siteUrl/$game-import.html'));
+    controller.loadRequest(Uri.parse('$siteUrl/import.html?game=$game'));
   }
 
   void _tryInjectPendingLink(String url) {
     final game = _pendingGame;
     final link = _pendingLink;
     if (game == null || link == null) return;
-    if (!url.contains('$game-import.html')) return;
+    // 只在真正的共用匯入頁、且 game 參數相符時才注入並清掉 pending；
+    // 其他頁面（含舊匯入頁的轉跳頁）保留 pending 等下一頁。
+    final uri = Uri.tryParse(url);
+    if (uri == null || !uri.path.endsWith('/import.html')) return;
+    if (uri.queryParameters['game'] != game) return;
     _pendingGame = null;
     _pendingLink = null;
-    // 等匯入頁資料載入完（#dataCard 不再是「載入中」）再填入並點 #fetchBtn；
-    // 最多等 15 秒，逾時只填入不點，讓使用者自己按。
+    // 等匯入頁 bundle 載入完再填入並點 #fetchBtn：新共用頁沒有舊的
+    // #dataCard，bundle 載入後網站會把 #proxyState 填上文字，以此為訊號，
+    // 避免 bundle 還沒好就點、handler 因 state.bundle 為 null 出錯。
+    // 最多等 15 秒，逾時只填入不點，讓使用者自己按；30 秒硬停不無限等。
     final encoded = jsonEncode(link);
     controller.runJavaScript('''
       (function () {
@@ -113,18 +120,17 @@ class RecordsLogic extends GetxController {
         var timer = setInterval(function () {
           tries++;
           var input = document.querySelector('#linkInput');
-          var card = document.querySelector('#dataCard');
-          var ready = input && card && card.textContent.indexOf('載入中') === -1;
-          if (ready || tries >= 50) {
+          var btn = document.querySelector('#fetchBtn');
+          var proxy = document.querySelector('#proxyState');
+          var ready = input && btn && proxy &&
+              proxy.textContent.trim().length > 0;
+          if (ready || (input && tries >= 50) || tries >= 100) {
             clearInterval(timer);
             if (!input) return;
             input.value = link;
             input.dispatchEvent(new Event('input', { bubbles: true }));
             input.dispatchEvent(new Event('change', { bubbles: true }));
-            if (ready) {
-              var btn = document.querySelector('#fetchBtn');
-              if (btn) btn.click();
-            }
+            if (ready) btn.click();
           }
         }, 300);
       })();
