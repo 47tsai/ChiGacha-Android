@@ -12,7 +12,7 @@ import 'package:flutter/material.dart' show Brightness, ThemeMode;
 import 'package:shizuku_api/shizuku_api.dart';
 
 class GlobalState {
-  static const version = "0.1.5";
+  static const version = "0.1.7";
 
   static const platform = MethodChannel('io.qzz.chi.gacha/main');
   // 目前分頁：0 紀錄／1 抓連結／2 配對／3 資訊。
@@ -38,6 +38,11 @@ class GlobalState {
         ThemeMode.system =>
           PlatformDispatcher.instance.platformBrightness,
       };
+
+  /// 系統本身的亮度（不看模式）：注入網站 chi-theme-system-effective 用，
+  /// 網站 mode=system 時以此為準，不問 WebView 的 matchMedia。
+  static Brightness get systemBrightness =>
+      PlatformDispatcher.instance.platformBrightness;
 
   static ChiPalette get effectivePalette =>
       ChiPalette.of(effectiveBrightness);

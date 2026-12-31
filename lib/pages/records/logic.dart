@@ -57,12 +57,23 @@ class RecordsLogic extends GetxController {
     final name = themeModeName(mode);
     // WebView 的 prefers-color-scheme 不跟系統（實測恆為 dark），
     // 跟隨系統時有效亮度一律由 App 端算好注入，不問 matchMedia。
+    // 除了即時套 data-chi-theme，還寫 chi-theme-system-effective 覆寫值：
+    // 網站 sidebar initTheme 若在注入之後才跑，mode=system 時會優先讀
+    // 覆寫值，不會被 matchMedia=dark 覆寫回去（2026-12-31 競態修復）。
+    // 系統亮度改變時 didChangePlatformBrightness 會再呼叫本函式更新覆寫值；
+    // App 關閉期間系統切換，下次開 App onPageFinished 注入也會修正。
     final eff = GlobalState.effectiveBrightness == Brightness.dark
+        ? 'dark'
+        : 'light';
+    final systemEff = GlobalState.systemBrightness == Brightness.dark
         ? 'dark'
         : 'light';
     controller.runJavaScript('''
       (function () {
-        try { localStorage.setItem('chi-theme-mode', '$name'); } catch (e) {}
+        try {
+          localStorage.setItem('chi-theme-mode', '$name');
+          localStorage.setItem('chi-theme-system-effective', '$systemEff');
+        } catch (e) {}
         document.documentElement.setAttribute('data-chi-theme', '$eff');
       })();
     ''');
